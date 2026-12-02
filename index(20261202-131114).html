@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#160d2b">
+<title>The Kingdom of My Little Lily 💜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#10091e;--purple:#24133d;--violet:#7750a8;--lavender:#d9c1ff;--pink:#f0c8e7;--gold:#e7c98c}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:#fff7ff;font-family:Montserrat,sans-serif;overflow:hidden;min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+.page{position:fixed;inset:0;display:none;overflow-y:auto;overflow-x:hidden;opacity:0}
+.page.active{display:block;animation:pageIn .8s ease forwards}
+@keyframes pageIn{to{opacity:1}}
+.scene{min-height:100vh;min-height:100svh;height:auto;width:100%;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:65px 22px 85px;isolation:isolate;background:linear-gradient(180deg,rgba(12,7,25,.34),rgba(15,7,29,.86)),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=85') center/cover}
+.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(157,103,211,.2),transparent 65%),linear-gradient(0deg,rgba(12,7,25,.45),transparent 60%);z-index:-1}
+.scene.garden{background-image:linear-gradient(180deg,rgba(16,7,31,.3),rgba(15,7,30,.85)),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85')}
+.scene.castle{background-image:linear-gradient(180deg,rgba(12,6,25,.22),rgba(15,7,30,.84)),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85')}
+.scene.moon{background-image:linear-gradient(180deg,rgba(12,6,25,.28),rgba(15,7,30,.84)),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85')}
+.content{width:min(760px,100%);position:relative;z-index:3;margin:auto}
+.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400}
+h1{font-size:clamp(44px,9vw,88px);line-height:1.02;color:#fff4ff;text-shadow:0 5px 35px #8c59c9}
+h2{font-size:clamp(36px,7vw,65px);color:var(--lavender);line-height:1.1}
+.script{font-family:'Great Vibes',cursive;font-size:clamp(35px,7vw,61px);color:var(--pink);margin:16px 0}
+p{font-size:14px;line-height:2;color:#eee0fa;font-weight:300}
+.intro{max-width:590px;margin:22px auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 25px;border:1px solid rgba(229,201,255,.65);border-radius:40px;color:white;background:linear-gradient(120deg,#67418c,#392052);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;transition:.3s;box-shadow:0 0 25px rgba(166,106,216,.18);margin:8px}
+.btn:hover{transform:translateY(-3px);background:linear-gradient(120deg,#9466bc,#563276);box-shadow:0 0 30px rgba(207,160,255,.35)}
+.music{position:fixed;top:15px;right:15px;z-index:30}
+.music button{border:1px solid #b997d7;border-radius:30px;padding:10px 15px;background:rgba(23,12,39,.85);color:#fff;font-size:11px}
+.music-player{position:fixed;z-index:40;top:62px;right:12px;width:min(300px,90vw);padding:12px;border:1px solid #a786c6;border-radius:15px;background:#1c102e;display:none}
+.music-player.show{display:block}
+.music-player iframe{width:100%;height:160px;border:0;border-radius:10px}
+.close-music{display:block;margin:8px auto 0;color:#e8d5ff;background:none;border:0;font-size:12px}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#c6a0ff,#f2c8e7);width:11.11%;z-index:50;transition:width .5s}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 9px 2px #d8bbff;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.15;transform:scale(.6)}to{opacity:1;transform:scale(1.5)}}
+.petal{position:fixed;top:-30px;z-index:2;pointer-events:none;font-size:17px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(70px,110vh,0) rotate(480deg);opacity:0}}
+.glow{width:150px;height:150px;margin:20px auto;border-radius:50%;background:radial-gradient(circle,#f3d9ff 0%,#a67bd8 15%,transparent 70%);filter:blur(8px);animation:breathe 4s infinite alternate}
+@keyframes breathe{to{transform:scale(1.25);opacity:.7}}
+.divider{width:100px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px auto}
+.letter{max-width:580px;margin:25px auto;padding:30px 26px;border:1px solid rgba(224,190,255,.4);background:rgba(28,14,44,.78);backdrop-filter:blur(12px);border-radius:5px;text-align:left}
+.letter p{margin:13px 0}
+.signature{font-family:'Great Vibes',cursive;font-size:35px;color:var(--pink);text-align:right}
+.envelope{width:180px;height:125px;position:relative;margin:35px auto;border:1px solid #dfb6ef;background:linear-gradient(145deg,#a77ac4,#4b2b67);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:0 0 45px rgba(200,151,255,.25);transition:.4s}
+.envelope:before{content:"";position:absolute;top:0;left:0;width:0;height:0;border-left:89px solid transparent;border-right:89px solid transparent;border-top:68px solid #d0a9e5}
+.envelope:hover{transform:scale(1.07)}
+.hidden-message{display:none;animation:pageIn 1s forwards}
+.hidden-message.open{display:block}
+.butterfly{display:inline-block;font-size:38px;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-15px) rotate(8deg)}}
+.lily{display:inline-block;font-size:48px;filter:drop-shadow(0 0 15px #d5a7ff);animation:float 4s ease-in-out infinite}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:25px auto}
+.mini-card{border:1px solid rgba(228,193,255,.3);background:rgba(27,12,43,.72);padding:22px 14px;border-radius:12px}
+.mini-card strong{display:block;font-family:'Cormorant Garamond',serif;font-size:25px;color:#e9ceff;margin-bottom:7px}
+.mini-card p{font-size:12px}
+.art-image{width:min(100%,650px);height:auto;display:block;margin:24px auto;border-radius:14px;border:1px solid rgba(239,208,255,.65);box-shadow:0 15px 55px rgba(0,0,0,.4)}
+.video-frame{width:min(100%,570px);margin:25px auto;padding:10px;border:1px solid rgba(231,201,140,.65);border-radius:18px;background:rgba(28,14,44,.8);box-shadow:0 15px 55px rgba(0,0,0,.4)}
+.video-frame video{display:block;width:100%;max-height:65vh;object-fit:contain;background:#090610;border-radius:11px}
+.final-heart{font-size:60px;display:inline-block;animation:heartbeat 1.5s infinite;filter:drop-shadow(0 0 18px #d88ce9)}
+@keyframes heartbeat{0%,100%{transform:scale(1)}20%{transform:scale(1.18)}40%{transform:scale(1)}60%{transform:scale(1.12)}}
+@media(max-width:600px){.scene{background-attachment:scroll}.cards{grid-template-columns:1fr 1fr}.letter{padding:22px 18px}.navigation{bottom:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+<!-- PASTEL FAIRYTALE UPGRADE -->
+
+<style>
+:root{--night:#f9effb;--purple:#69477e;--violet:#a77cc4;--lavender:#f0d9ff;--pink:#ffd8e8;--gold:#d6ad76}
+body{background:#f9effb;color:#563e61}
+.scene{background-color:#f5e9fb}
+.scene:before{background:radial-gradient(ellipse at 12% 15%,rgba(255,222,239,.55),transparent 34%),radial-gradient(ellipse at 88% 78%,rgba(211,184,255,.48),transparent 38%),linear-gradient(180deg,rgba(255,247,253,.62),rgba(70,39,91,.48))}
+.scene.garden:before,.scene.castle:before,.scene.moon:before{background:radial-gradient(ellipse at 15% 12%,rgba(255,220,239,.5),transparent 36%),radial-gradient(ellipse at 88% 82%,rgba(215,190,255,.42),transparent 40%),linear-gradient(180deg,rgba(255,245,253,.38),rgba(48,26,68,.57))}
+.eyebrow{color:#ffe7ad;text-shadow:0 1px 8px #4c315c;letter-spacing:3px}
+h1,h2{color:#fff5ff;text-shadow:0 3px 18px rgba(78,42,99,.65)}
+p{color:#fff8ff;text-shadow:0 1px 8px rgba(43,22,57,.38)}
+.script{color:#ffe0f0;text-shadow:0 3px 14px rgba(78,37,86,.55)}
+.btn{background:linear-gradient(120deg,#c58ac4,#8d68b6 55%,#b77fae);border:1px solid rgba(255,244,255,.8);box-shadow:0 8px 25px rgba(73,40,91,.22),inset 0 1px 0 rgba(255,255,255,.45);border-radius:30px}
+.music button{background:rgba(255,246,253,.94);color:#76528b;border-color:#d5a9d5;box-shadow:0 5px 20px rgba(69,36,87,.16)}
+.music-player{background:rgba(255,246,253,.98);border-color:#d7b3df;box-shadow:0 12px 35px rgba(58,31,72,.22)}
+.music-player p,.close-music{color:#76528b}
+.progress{background:linear-gradient(90deg,#d9a8dc,#f6c7dc,#e9c995)}
+.star{background:#fff8ff;box-shadow:0 0 10px 3px #f9d6f0}
+.glow{background:radial-gradient(circle,#fff7ff 0%,#f3c9ed 18%,#c9a9ec 42%,transparent 72%)}
+.cards{gap:14px}
+.mini-card{background:rgba(255,245,253,.2);border:1px solid rgba(255,235,251,.7);box-shadow:0 8px 25px rgba(45,25,57,.13);backdrop-filter:blur(8px)}
+.mini-card strong{color:#fff0fb;text-shadow:0 2px 9px rgba(54,28,70,.4)}
+.art-image{border:5px solid rgba(255,245,253,.9);box-shadow:0 12px 35px rgba(45,25,57,.24)}
+.letter{max-width:700px;padding:clamp(28px,5vw,52px);margin:28px auto;position:relative;border:1px solid rgba(255,255,255,.95);border-radius:24px;background:radial-gradient(circle at 0 0,rgba(255,221,239,.8),transparent 32%),radial-gradient(circle at 100% 100%,rgba(225,208,255,.8),transparent 34%),linear-gradient(145deg,rgba(255,250,255,.98),rgba(250,231,249,.97));box-shadow:0 18px 55px rgba(47,25,62,.28),inset 0 0 0 7px rgba(255,255,255,.45);text-align:left}
+.letter:before{content:"✿  ♡  ✿";display:block;text-align:center;color:#bd85b8;letter-spacing:12px;font-size:18px;margin-bottom:15px}
+.letter:after{content:"with a little love, always";display:block;text-align:center;font-family:'Great Vibes',cursive;font-size:27px;color:#a66d9c;margin-top:22px}
+.letter p{color:#674c70;text-shadow:none;font-size:clamp(14px,2.5vw,16px);line-height:2.05;margin:17px 0}
+.letter .script{font-size:clamp(40px,7vw,58px);color:#b36d9e;text-shadow:none;margin:0 0 18px}
+.letter .signature{font-size:40px;color:#a65e97}
+.envelope{background:linear-gradient(145deg,#f4c8e4,#b993d7);border:2px solid #fff1fb;box-shadow:0 12px 35px rgba(80,43,95,.25)}
+.envelope:before{border-top-color:#ffe5f2}
+.video-frame{background:rgba(255,245,253,.2);border:2px solid rgba(255,239,250,.8);box-shadow:0 14px 40px rgba(50,25,65,.24)}
+.final-heart{filter:drop-shadow(0 0 18px #f5badc)}
+@media(max-width:600px){.letter{padding:26px 21px;border-radius:19px}.letter p{line-height:1.9}}
+</style>
+
+
+<style>
+/* User-supplied purple lily garden background */
+.scene.lily-garden{background:linear-gradient(180deg,rgba(28,10,43,.08),rgba(35,12,54,.28)),url('lily-garden.jpg') center 55%/cover no-repeat!important}
+.scene.lily-garden:before{background:linear-gradient(180deg,rgba(24,8,39,.04),rgba(30,10,48,.28))!important}
+.garden-video-card{width:min(100%,560px);margin:22px auto 12px;padding:10px;border:1px solid rgba(255,240,255,.78);border-radius:22px;background:rgba(38,18,57,.48);backdrop-filter:blur(5px);box-shadow:0 14px 38px rgba(28,10,42,.28)}
+.garden-video-card video{display:block;width:100%;max-height:46vh;object-fit:contain;border-radius:14px;background:#170d20}
+.garden-video-caption{color:#fff8ff!important;text-shadow:0 2px 10px rgba(35,12,54,.8)!important;font-size:13px!important;letter-spacing:.4px}
+.return-garden{display:none}.return-garden.show{display:inline-flex;animation:pageIn .7s ease both}
+</style>
+
+<style>
+.garden-invite{padding:22px 16px}
+.garden-invite .garden-video-caption{font-family:'Cormorant Garamond',serif;font-size:22px!important;margin-bottom:10px}
+.knight-experience{position:fixed;inset:0;z-index:100;display:none;overflow:hidden;background:#170d27}
+.knight-experience.active{display:block}
+.knight-countdown{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#fff1fb 0,#dfc0ed 28%,#8d69a9 72%,#39224e 100%);opacity:1}
+.countdown-card{text-align:center;padding:32px 24px;color:#684978}
+.countdown-flower{font-size:44px;animation:countFlower 1.5s ease-in-out infinite}
+.countdown-kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#714b83;margin:12px 0}
+.countdown-number{font-family:'Cormorant Garamond',serif;font-size:clamp(100px,24vw,180px);line-height:1;color:#fff;text-shadow:0 6px 35px rgba(90,45,115,.38);animation:numberPop .85s ease both}
+.countdown-caption{color:#694d78;font-family:'Great Vibes',cursive;font-size:clamp(26px,6vw,42px);margin-top:10px}
+@keyframes countFlower{50%{transform:translateY(-8px) rotate(8deg)}}
+@keyframes numberPop{0%{opacity:0;transform:scale(.45)}65%{opacity:1;transform:scale(1.13)}100%{transform:scale(1)}}
+.knight-reveal-page{position:absolute;inset:0;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:28px 18px;background:radial-gradient(ellipse at 50% 0%,rgba(181,132,211,.38),transparent 55%),linear-gradient(145deg,#170d29,#39204e 55%,#170d29);transform:translateX(110%);opacity:0}
+.knight-reveal-page.swipe-in{animation:knightSwipeIn .9s cubic-bezier(.18,.82,.22,1) forwards}
+@keyframes knightSwipeIn{0%{transform:translateX(110%);opacity:.65}70%{transform:translateX(-2%);opacity:1}100%{transform:translateX(0);opacity:1}}
+.knight-reveal-inner{width:min(900px,100%);margin:auto;text-align:center}
+.knight-reveal-kicker{color:#f1d8f1;letter-spacing:3px;text-transform:uppercase;font-size:10px}
+.knight-reveal-title{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,8vw,72px);color:#fff0ff;margin:10px 0 20px;text-shadow:0 4px 24px #8e62ad}
+.knight-cinema-frame{width:min(820px,100%);margin:0 auto;padding:10px;border-radius:22px;background:linear-gradient(135deg,#f7dff4,#a982c5,#f7dff4);box-shadow:0 18px 60px rgba(0,0,0,.42)}
+.knight-cinema-frame video{display:block;width:100%;max-height:68vh;object-fit:contain;background:#090610;border-radius:14px}
+.knight-reveal-message{font-family:'Great Vibes',cursive;font-size:clamp(25px,5vw,38px);color:#f7d9ef;margin:18px 0}
+.return-garden{display:none}
+.return-garden.show{display:inline-flex;animation:pageIn .7s ease both}
+@media(max-width:600px){.knight-reveal-page{align-items:flex-start;padding:13vh 14px 30px}.knight-cinema-frame{padding:6px;border-radius:15px}.knight-cinema-frame video{max-height:58vh}}
+@media(prefers-reduced-motion:reduce){.knight-reveal-page.swipe-in{animation:none;transform:none;opacity:1}.countdown-number,.countdown-flower{animation:none}}
+</style>
+
+
+<style>
+/* Improve contrast for the captions beneath the garden icons */
+#page3 .mini-card p{
+  color:#211329!important;
+  text-shadow:none!important;
+  font-weight:600!important;
+  opacity:1!important;
+}
+</style>
+
+
+<style>
+/* Final layout and music-control fixes */
+html,body{min-height:100%;background:#f9effb}
+.page{display:none;overflow-y:auto;overscroll-behavior:contain}
+.page.active{display:block}
+.page>.scene{min-height:100vh;min-height:100svh;height:auto;flex:0 0 auto}
+#page3 .scene.lily-garden{background-attachment:scroll!important}
+.music-controls{
+  position:fixed;top:14px;right:12px;z-index:80;
+  display:flex;flex-direction:column;align-items:flex-end;gap:8px
+}
+.music-controls button{
+  min-width:118px;padding:11px 15px;border-radius:28px;
+  border:1px solid rgba(255,255,255,.9);
+  background:rgba(255,246,253,.97);color:#694477;
+  box-shadow:0 5px 18px rgba(49,25,65,.22);
+  font:600 11px Montserrat,sans-serif;letter-spacing:.4px
+}
+.music-controls button:disabled{opacity:.58}
+.music-player{
+  position:fixed;z-index:79;top:112px;right:12px;
+  width:min(320px,calc(100vw - 24px));padding:12px;
+  border:1px solid #d7b3df;border-radius:16px;
+  background:rgba(255,246,253,.98);
+  box-shadow:0 12px 35px rgba(58,31,72,.25);display:none
+}
+.music-player.show{display:block}
+.music-player-heading{font:600 13px Montserrat,sans-serif;color:#694477;margin:0 0 9px}
+.music-player iframe{display:block;width:100%;height:180px;border:0;border-radius:10px;background:#160d2b}
+@media(max-width:600px){
+  .music-controls{top:10px;right:9px;gap:6px}
+  .music-controls button{min-width:108px;padding:10px 12px;font-size:10px}
+  .music-player{top:104px;right:9px;width:min(300px,calc(100vw - 18px))}
+}
+
+.music-player-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.music-player-heading{margin:0}
+.hide-music-player,.show-music-player{border:1px solid #d7b3df;border-radius:22px;background:rgba(255,246,253,.98);color:#694477;padding:8px 12px;font:600 11px Montserrat,sans-serif;box-shadow:0 4px 14px rgba(58,31,72,.16)}
+.show-music-player{position:fixed;z-index:81;top:112px;right:12px;display:none}
+.show-music-player.show{display:block}
+@media(max-width:600px){.show-music-player{top:104px;right:9px}}
+
+</style>
+
+
+<style>
+/* FINAL FIX: make the lily-garden scene grow with all of its content */
+#page3{background:#180d27!important}
+#page3 .scene.lily-garden{
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  height:max-content!important;
+  min-height:100vh!important;
+  min-height:100svh!important;
+  padding:65px 22px 90px!important;
+  background-image:linear-gradient(180deg,rgba(28,10,43,.08),rgba(35,12,54,.28)),url('lily-garden.jpg')!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:scroll!important;
+}
+#page3 .scene.lily-garden>.content{
+  display:block!important;
+  width:min(760px,100%)!important;
+  margin:0 auto!important;
+}
+#page3 .scene.lily-garden:before{
+  position:absolute!important;
+  inset:0!important;
+  pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(24,8,39,.04),rgba(30,10,48,.28))!important;
+}
+</style>
+
+
+<style id="FINAL-WHITE-BOTTOM-FIX">
+/* Keep the user's garden image behind the ENTIRE scrollable garden page. */
+#page3{
+  background-color:#241334!important;
+  background-image:linear-gradient(180deg,rgba(24,8,39,.12),rgba(30,10,48,.32)),url('lily-garden.jpg')!important;
+  background-position:center top!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+#page3 .scene.lily-garden{background:transparent!important;}
+#page3 .scene.lily-garden:before{background:linear-gradient(180deg,rgba(24,8,39,.04),rgba(30,10,48,.22))!important;}
+</style>
+
+
+<style id="GLOBAL-ALL-PAGES-BOTTOM-FIX">
+/* Global fix: prevent the light body colour from showing below any story page. */
+html, body {
+  min-height: 100%;
+  background: #160d27 !important;
+}
+body { overflow: hidden; }
+.page {
+  background-color: #160d27 !important;
+  min-height: 100vh;
+  min-height: 100svh;
+  overscroll-behavior-y: contain;
+}
+.page > .scene {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  height: max-content;
+  background-color: #160d27 !important;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+/* The garden photo remains the background for the complete garden page. */
+#page3 {
+  background-image: linear-gradient(rgba(24,8,39,.10),rgba(30,10,48,.24)), url('lily-garden.jpg') !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+#page3 > .scene.lily-garden { background: transparent !important; }
+/* Every other page now has a dark backing instead of the pale body colour. */
+#page1, #page2, #page4, #page5, #page6, #page7, #page8, #page9 {
+  background-color: #160d27 !important;
+}
+</style>
+
+</head>
+<body>
+<div class="progress" id="progress"></div><div class="stars" id="stars"></div>
+<div class="music-controls" aria-label="Music controls">
+  <button id="playSongBtn" type="button" onclick="playSong()">▶ Play song</button>
+  <button id="stopSongBtn" type="button" onclick="stopSong()" disabled>■ Stop song</button>
+</div>
+<div class="music-player" id="musicPlayer" aria-label="YouTube music player">
+  <div class="music-player-top">
+    <div class="music-player-heading">Our song for my Lily 💜</div>
+    <button class="hide-music-player" type="button" onclick="hideSongPlayer()" aria-label="Hide music player">— Hide</button>
+  </div>
+  <iframe id="youtube" title="Our song" src="" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+</div>
+<button id="showMusicPlayerBtn" class="show-music-player" type="button" onclick="showSongPlayer()" aria-label="Show music player">♫ Show player</button>
+
+<section class="page active" id="page1"><div class="scene castle"><div class="content">
+<div class="eyebrow">A kingdom beyond imagination</div><div class="glow"></div>
+<p class="script">A story written for</p><h1>My Little Lily</h1><p class="script">Princess Ashi 💜</p><div class="divider"></div>
+<p class="intro">Somewhere between a moonlit sky and a garden full of purple lilies, a tiny kingdom has been waiting for one very special girl. Tonight, every little sparkle is here to welcome you.</p>
+<p style="font-size:12px;color:#d6b8ed">Come in, pretty princess. Your little world is ready. ♡</p>
+<button class="btn" onclick="nextPage()">Enter your kingdom ✧</button>
+</div></div></section>
+
+<section class="page" id="page2"><div class="scene castle"><div class="content">
+<div class="eyebrow">Chapter I · The Royal Invitation</div><span class="butterfly">🦋</span><h2>Once upon a time...</h2>
+<p class="intro">There was a princess with the sweetest little expressions, a smile that could steal an entire evening, and eyes that could make someone forget what they were about to say.</p>
+<p class="intro">She didn't need a crown to look royal. Her laugh was already a little melody, her kindness made the world softer, and that wonderfully fierce attitude of hers? Oh, that was dangerously charming. She was lovely simply because she was herself.</p>
+<div class="divider"></div><p class="script">And her name was Ashi.</p>
+<button class="btn" onclick="nextPage()">Meet the princess →</button>
+</div></div></section>
+
+<section class="page" id="page3"><div class="scene garden lily-garden"><div class="content">
+<div class="eyebrow">Chapter II · Her enchanted garden</div><span class="lily">💜</span><h2>A garden for my Lily</h2>
+<p class="intro">If I could make you a garden, my little lily, I'd plant purple flowers in every corner, teach the butterflies to follow you around, and hide tiny wishes beneath every petal. The prettiest flower would still be the girl wandering through it.</p>
+<p class="intro">Every flower would have a little note saying how precious you are. Every breeze would bring you a reason to smile. And whenever you felt unsure of yourself, the whole garden would bloom a little brighter just to remind you how beautiful you are.</p>
+<div class="divider"></div><p class="script">Bloom beautifully, my little lily.</p>
+<div class="garden-video-card garden-invite">
+<div class="garden-video-caption">A little moving fairytale is waiting just for you... 💜</div>
+<button class="btn" type="button" onclick="startKnightExperience()">See our video ✨</button>
+</div>
+<div class="cards">
+<div class="mini-card"><strong>🌷</strong><p>For your beautiful smile</p></div><div class="mini-card"><strong>🦋</strong><p>For your gentle soul</p></div>
+<div class="mini-card"><strong>✨</strong><p>For your dreams</p></div><div class="mini-card"><strong>🌙</strong><p>For your peaceful nights</p></div>
+</div><button class="btn" onclick="nextPage()">A little surprise →</button>
+</div></div></section>
+
+<section class="page" id="page4"><div class="scene garden"><div class="content">
+<div class="eyebrow">A tiny picture · The important thing</div><h2>Look what I found...</h2>
+<p class="intro">The most important thing? YOU. And your little UV is right beside you, holding the marker like he's been given the most important job in the kingdom. 💗</p>
+<img class="art-image" src="important-thing.jpg" alt="Two adorable little characters, with you highlighted in pink and me beside you">
+<p class="script">A tiny drawing, a big little feeling.</p>
+<p class="intro">The pink one is my pretty Lily, and the little one with the marker is me. I'd happily colour the whole world pink if it meant making your day a little sweeter. 💜</p>
+<button class="btn" onclick="nextPage()">Continue our little world →</button>
+</div></div></section>
+
+<section class="page" id="page5"><div class="scene garden"><div class="content">
+<div class="eyebrow">Chapter III · A little world of two</div><h2>Somewhere, just us</h2>
+<div style="font-size:60px;margin:25px 0">🐈‍⬛ <span style="color:#d8b4ff">♡</span> 🐈</div>
+<p class="script">My favourite little fairytale</p>
+<p class="intro">If our little story were a scrapbook, I'd save the tiniest things: your random thoughts, your silly moods, the way you make me smile without even trying, and all those ordinary moments that somehow become my favourites.</p>
+<p class="intro">I want pages full of silly conversations, laughter that makes our cheeks hurt, sleepy goodnights, little adventures and the comfort of knowing we can be ourselves.</p>
+<div class="divider"></div><p>Not a perfect fairytale with perfect people. A real little story, made sweeter by patience, honesty, gentle words and two people learning how to care for each other.</p>
+<button class="btn" onclick="nextPage()">A secret awaits →</button>
+</div></div></section>
+
+<section class="page" id="page6"><div class="scene castle"><div class="content">
+<div class="eyebrow">Chapter IV · A letter from the heart</div><h2>A little secret...</h2>
+<p class="intro">A tiny envelope has arrived, sealed with a purple heart. It has one rule: the princess must open it herself. There's a rather shy little confession inside. ♡</p>
+<div class="envelope" onclick="openLetter()" id="envelope">💌</div>
+<p id="tapText" style="color:#e5c6ff;font-size:12px;letter-spacing:2px">TAP THE LETTER TO UNLOCK YOUR SECRET</p>
+<div class="hidden-message" id="secret"><div class="letter">
+<p class="script">To my prettiest little Lily,</p>
+<p>If I could borrow a little moonlight, I'd write your name in it. Not because the sky needs another beautiful thing, but because I keep running out of ways to tell you how lovely you are. ♡</p>
+<p>It's the little things about you that get me. Your expressions, your laugh, those eyes, the way your hair falls across your face, and that adorable mix of softness and attitude. You can be sweet one moment and wonderfully fierce the next. Honestly, how is one girl allowed to be this charming?</p>
+<p>And when you smile? Oh, Lily. If I were standing in front of you, I would probably forget my entire carefully prepared speech and just smile like a fool. You have that effect on me.</p>
+<p>I wish you could borrow my eyes for a minute and see yourself the way I see you. You would stop comparing your beauty to anyone else's. You are not a copy of somebody, and you were never meant to be. You're my one-of-a-kind little masterpiece: pretty eyes, changing moods, big dreams and all.</p>
+<p>Please be gentle with yourself, especially on the days when you don't feel your prettiest. You don't have to glow every day to be wonderful. You can be tired, quiet, messy-haired, grumpy or sleepy, and still be someone worth appreciating a thousand times over.</p>
+<p>And if I get to be part of your day, I hope I can make it a little lighter: one silly message, one reason to giggle, one reminder that someone is cheering for you. No grand promises needed. Just genuine care, little by little.</p>
+<p>So here's my tiny confession: your smile has become one of my favourite sights, your happiness is something I sincerely wish for, and calling you my little lily makes my heart feel ridiculously soft.</p>
+<p class="signature">With a shy smile, your uv 💜</p>
+</div></div>
+<button class="btn" onclick="nextPage()">Continue the story →</button>
+</div></div></section>
+
+<section class="page" id="page7"><div class="scene moon"><div class="content">
+<div class="eyebrow">Chapter V · Beneath the moon</div><div class="glow"></div><h2>My moonlight promise</h2>
+<p class="intro">My pretty girl, even the loveliest gardens have rainy days. You never have to be cheerful every second, and you never have to hide the days when everything feels a little too much.</p>
+<p class="intro">I want to keep learning how to understand you better, listen properly, cheer for your dreams and make room for every version of you: giggly, quiet, sleepy, grumpy or wonderfully dramatic.</p>
+<p class="intro">I don't want to be a prince only in pretty sentences. I want to earn that place through patience, consistency and the little things I do. Slowly, sincerely, and without ever rushing your heart.</p>
+<div class="divider"></div><p class="script">One little promise at a time.</p>
+<button class="btn" onclick="nextPage()">One last chapter →</button>
+</div></div></section>
+
+<section class="page" id="page8"><div class="scene moon"><div class="content">
+<div class="eyebrow">The final chapter · Forever in this fairytale</div><span class="final-heart">💜</span><h1>My Princess</h1><p class="script">My Little Lily, Ashi</p><div class="divider"></div>
+<p class="intro">If this kingdom could grant me one wish, I'd ask for your days to be softer, your worries lighter and your smile to visit you a hundred times more often.</p>
+<p class="intro">May your dreams grow wild and wonderful, may your heart always find a safe little place to rest, and may you never forget this: you are precious, you are lovely, and you deserve to be adored in all the small, thoughtful ways.</p>
+<h2 style="font-size:35px;margin:28px 0">The End?</h2><p class="script">Perhaps just the beginning...</p>
+<p style="font-size:11px;letter-spacing:3px;margin:20px">MADE WITH ALL MY HEART</p><p style="color:#eacbff">— uv</p>
+<button class="btn" onclick="nextPage()">One tiny surprise remains →</button>
+</div></div></section>
+
+<section class="page" id="page9"><div class="scene garden lily-garden"><div class="content">
+<div class="eyebrow">A tiny surprise from your UV cat</div><span class="butterfly">🐾</span>
+<h2>Purrr... Ashi!</h2>
+<p class="script">UV cat has something for you...</p>
+<p class="intro">Meow meow... a tiny forehead kiss for you, my heart. ❤️</p>
+<div class="video-frame">
+<video id="catVideo" controls playsinline preload="metadata">
+<source src="cat-forehead-video.mp4" type="video/mp4">
+Your browser does not support this video.
+</video>
+</div>
+<p class="intro">A tiny bundle of purrs, a forehead-sized wish for the sweetest dreams, and a whole lot of affection from your UV cat. Meow meow, my heart. ❤️</p>
+<button class="btn return-garden" id="returnGardenBtn" onclick="returnToGarden()">Return to our lily garden 🌷</button>
+<button class="btn" onclick="restart()">Start our fairytale again ↻</button>
+</div></div></section>
+
+
+
+
+<!-- Special knight-video reveal: launched from the lily garden -->
+<div id="knightExperience" class="knight-experience" aria-hidden="true">
+  <div id="knightCountdown" class="knight-countdown">
+    <div class="countdown-card">
+      <div class="countdown-flower">🌷</div>
+      <p class="countdown-kicker">A little surprise for my Lily</p>
+      <h2 id="countdownNumber" class="countdown-number">5</h2>
+      <p class="countdown-caption">Get ready, pretty princess…</p>
+    </div>
+  </div>
+  <section id="knightRevealPage" class="knight-reveal-page" aria-label="Our knight video">
+    <div class="knight-reveal-inner">
+      <p class="knight-reveal-kicker">A little fairytale, just for us</p>
+      <h2 class="knight-reveal-title">Our little movie 💜</h2>
+      <div class="knight-cinema-frame">
+        <video id="knightVideo" controls playsinline preload="auto">
+          <source src="knight-video.mp4" type="video/mp4">
+          Your browser does not support this video.
+        </video>
+      </div>
+      <p class="knight-reveal-message">Just a little moment for you and me. Stay until the end, my Lily. 🌙</p>
+      <button id="returnFromKnight" class="btn return-garden" type="button" onclick="closeKnightExperience()">Back to our lily garden 🌷</button>
+    </div>
+  </section>
+</div>
+
+<script>
+let currentPage=1;
+const totalPages=9;
+function showPage(n){
+ if(n<1||n>totalPages)return;
+ const video=document.getElementById('catVideo');
+ if(video && currentPage===9 && n!==9){video.pause();video.currentTime=0;}
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ currentPage=n;
+ document.getElementById('page'+n).classList.add('active');
+ document.getElementById('progress').style.width=(n/totalPages*100)+'%';
+ document.getElementById('page'+n).scrollTop=0;
+}
+function nextPage(){if(currentPage<totalPages)showPage(currentPage+1)}
+function previousPage(){if(currentPage>1)showPage(currentPage-1)}
+function returnToGarden(){
+ const v=document.getElementById('catVideo');if(v){v.pause();v.currentTime=0;}
+ showPage(3);
+}
+function restart(){
+ closeKnightExperienceIfOpen();
+ document.getElementById('secret').classList.remove('open');
+ document.getElementById('tapText').style.display='block';
+ document.getElementById('envelope').style.display='flex';
+ const v=document.getElementById('catVideo');v.pause();v.currentTime=0;
+ showPage(1);
+}
+const knightRevealVideo=document.getElementById('knightVideo');
+if(knightRevealVideo){
+ knightRevealVideo.addEventListener('ended',()=>{
+   document.getElementById('returnFromKnight').classList.add('show');
+ });
+}
+const finalCatVideo=document.getElementById('catVideo');
+if(finalCatVideo){finalCatVideo.addEventListener('ended',()=>{document.getElementById('returnGardenBtn').classList.add('show');});}
+
+let knightCountdownTimer=null;
+function closeKnightExperienceIfOpen(){
+ const shell=document.getElementById('knightExperience');
+ if(shell.classList.contains('active'))closeKnightExperience();
+}
+function startKnightExperience(){
+ const shell=document.getElementById('knightExperience');
+ const countdown=document.getElementById('knightCountdown');
+ const reveal=document.getElementById('knightRevealPage');
+ const number=document.getElementById('countdownNumber');
+ const knight=document.getElementById('knightVideo');
+ const returnBtn=document.getElementById('returnFromKnight');
+ if(knightCountdownTimer){clearInterval(knightCountdownTimer);knightCountdownTimer=null;}
+ knight.pause();knight.currentTime=0;
+ returnBtn.classList.remove('show');
+ reveal.classList.remove('swipe-in');
+ countdown.style.display='flex';
+ number.textContent='5';
+ shell.classList.add('active');
+ shell.setAttribute('aria-hidden','false');
+ let remaining=5;
+ knightCountdownTimer=setInterval(()=>{
+   remaining--;
+   if(remaining>0){
+     number.textContent=String(remaining);
+     number.style.animation='none';
+     void number.offsetWidth;
+     number.style.animation='';
+   }else{
+     clearInterval(knightCountdownTimer);
+     knightCountdownTimer=null;
+     countdown.style.display='none';
+     reveal.classList.add('swipe-in');
+     const playPromise=knight.play();
+     if(playPromise&&playPromise.catch){
+       playPromise.catch(()=>{});
+     }
+   }
+ },1000);
+}
+function closeKnightExperience(){
+ const shell=document.getElementById('knightExperience');
+ const knight=document.getElementById('knightVideo');
+ if(knight){knight.pause();knight.currentTime=0;}
+ if(knightCountdownTimer){clearInterval(knightCountdownTimer);knightCountdownTimer=null;}
+ shell.classList.remove('active');
+ shell.setAttribute('aria-hidden','true');
+ document.getElementById('knightRevealPage').classList.remove('swipe-in');
+ document.getElementById('knightCountdown').style.display='flex';
+ showPage(3);
+}
+
+function openLetter(){
+ const secret=document.getElementById('secret');
+ if(secret.classList.contains('open'))return;
+ secret.classList.add('open');
+ document.getElementById('tapText').style.display='none';
+ document.getElementById('envelope').style.display='none';
+}
+const SONG_EMBED_URL='https://www.youtube-nocookie.com/embed/CnEqrgMlWLQ?autoplay=1&playsinline=1&controls=1&rel=0';
+function playSong(){
+ const player=document.getElementById('musicPlayer');
+ const frame=document.getElementById('youtube');
+ player.classList.add('show');
+ // Setting the iframe only after this tap lets the browser treat playback as user-initiated.
+ frame.src=SONG_EMBED_URL;
+ document.getElementById('playSongBtn').disabled=true;
+ document.getElementById('stopSongBtn').disabled=false;
+}
+function hideSongPlayer(){
+ // Hide only the player window; keep the song playing in the background.
+ document.getElementById('musicPlayer').classList.remove('show');
+ document.getElementById('showMusicPlayerBtn').classList.add('show');
+}
+function showSongPlayer(){
+ document.getElementById('musicPlayer').classList.add('show');
+ document.getElementById('showMusicPlayerBtn').classList.remove('show');
+}
+function stopSong(){
+ const player=document.getElementById('musicPlayer');
+ const frame=document.getElementById('youtube');
+ // Clearing the iframe stops playback immediately.
+ frame.src='about:blank';
+ player.classList.remove('show');
+ document.getElementById('showMusicPlayerBtn').classList.remove('show');
+ document.getElementById('playSongBtn').disabled=false;
+ document.getElementById('stopSongBtn').disabled=true;
+}
+const starContainer=document.getElementById('stars');
+for(let i=0;i<35;i++){
+ const star=document.createElement('span');star.className='star';
+ star.style.left=Math.random()*100+'%';star.style.top=Math.random()*100+'%';
+ star.style.animationDelay=Math.random()*4+'s';star.style.animationDuration=(2+Math.random()*3)+'s';
+ starContainer.appendChild(star);
+}
+const petals=['✿','❀','♡','🌸'];
+function createPetal(){
+ if(document.hidden)return;
+ const petal=document.createElement('span');petal.className='petal';
+ petal.textContent=petals[Math.floor(Math.random()*petals.length)];
+ petal.style.left=Math.random()*100+'vw';petal.style.opacity=.3+Math.random()*.5;
+ petal.style.animationDuration=(8+Math.random()*5)+'s';petal.style.color='#e8c6ff';
+ document.body.appendChild(petal);setTimeout(()=>petal.remove(),14000);
+}
+setInterval(createPetal,1500);
+
+</script>
+</body>
+</html>
