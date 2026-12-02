@@ -190,6 +190,14 @@ html,body{min-height:100%;background:#f9effb}
   .music-controls button{min-width:108px;padding:10px 12px;font-size:10px}
   .music-player{top:104px;right:9px;width:min(300px,calc(100vw - 18px))}
 }
+
+.music-player-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.music-player-heading{margin:0}
+.hide-music-player,.show-music-player{border:1px solid #d7b3df;border-radius:22px;background:rgba(255,246,253,.98);color:#694477;padding:8px 12px;font:600 11px Montserrat,sans-serif;box-shadow:0 4px 14px rgba(58,31,72,.16)}
+.show-music-player{position:fixed;z-index:81;top:112px;right:12px;display:none}
+.show-music-player.show{display:block}
+@media(max-width:600px){.show-music-player{top:104px;right:9px}}
+
 </style>
 
 
@@ -284,9 +292,13 @@ body { overflow: hidden; }
   <button id="stopSongBtn" type="button" onclick="stopSong()" disabled>■ Stop song</button>
 </div>
 <div class="music-player" id="musicPlayer" aria-label="YouTube music player">
-  <div class="music-player-heading">Our song for my Lily 💜</div>
+  <div class="music-player-top">
+    <div class="music-player-heading">Our song for my Lily 💜</div>
+    <button class="hide-music-player" type="button" onclick="hideSongPlayer()" aria-label="Hide music player">— Hide</button>
+  </div>
   <iframe id="youtube" title="Our song" src="" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
 </div>
+<button id="showMusicPlayerBtn" class="show-music-player" type="button" onclick="showSongPlayer()" aria-label="Show music player">♫ Show player</button>
 
 <section class="page active" id="page1"><div class="scene castle"><div class="content">
 <div class="eyebrow">A kingdom beyond imagination</div><div class="glow"></div>
@@ -525,12 +537,22 @@ function playSong(){
  document.getElementById('playSongBtn').disabled=true;
  document.getElementById('stopSongBtn').disabled=false;
 }
+function hideSongPlayer(){
+ // Hide only the player window; keep the song playing in the background.
+ document.getElementById('musicPlayer').classList.remove('show');
+ document.getElementById('showMusicPlayerBtn').classList.add('show');
+}
+function showSongPlayer(){
+ document.getElementById('musicPlayer').classList.add('show');
+ document.getElementById('showMusicPlayerBtn').classList.remove('show');
+}
 function stopSong(){
  const player=document.getElementById('musicPlayer');
  const frame=document.getElementById('youtube');
  // Clearing the iframe stops playback immediately.
  frame.src='about:blank';
  player.classList.remove('show');
+ document.getElementById('showMusicPlayerBtn').classList.remove('show');
  document.getElementById('playSongBtn').disabled=false;
  document.getElementById('stopSongBtn').disabled=true;
 }
