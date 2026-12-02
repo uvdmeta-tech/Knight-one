@@ -144,6 +144,17 @@ p{color:#fff8ff;text-shadow:0 1px 8px rgba(43,22,57,.38)}
 @media(prefers-reduced-motion:reduce){.knight-reveal-page.swipe-in{animation:none;transform:none;opacity:1}.countdown-number,.countdown-flower{animation:none}}
 </style>
 
+
+<style>
+/* Improve contrast for the captions beneath the garden icons */
+#page3 .mini-card p{
+  color:#211329!important;
+  text-shadow:none!important;
+  font-weight:600!important;
+  opacity:1!important;
+}
+</style>
+
 </head>
 <body>
 <div class="progress" id="progress"></div><div class="stars" id="stars"></div>
@@ -385,7 +396,7 @@ function toggleMusic(){
  const frame=document.getElementById('youtube');
  if(!player.classList.contains('show')){
   player.classList.add('show');
-  if(!frame.src)frame.src='https://www.youtube.com/embed/poUENi10oEk?autoplay=1&rel=0';
+  if(!frame.src)frame.src='https://www.youtube.com/embed/CnEqrgMlWLQ?autoplay=1&rel=0';
  }else{
   player.classList.remove('show');
   frame.src='';
